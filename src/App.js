@@ -1,10 +1,15 @@
 import React, { useState, useRef } from "react";
 import emailjs from '@emailjs/browser';
 import "./App.css";
+
+import logo2 from "./assets/sba-logo2.jpeg"
+
 import Button from "./components/button/Button";
 import AboutCard from "./components/cards/AboutCard";
 import ProductCard from "./components/cards/ProductCard";
 import Principles from "./components/principle/Principles";
+
+import logo from "./assets/SBA-logo.png"
 
 import header from "./assets/sba-header.png"
 
@@ -26,6 +31,14 @@ import principle5 from "./assets/principle5.png"
 import principle6 from "./assets/principle6.png"
 import principle7 from "./assets/principle7.png"
 import Button2 from "./components/button/Button2";
+
+import ContactCard from "./components/contact/ContactCard";
+
+import contactIcon1 from "./assets/contact1.png";
+import contactIcon2 from "./assets/contact2.png";
+import contactIcon3 from "./assets/contact3.png";
+import ContactForm from "./ContactForm";
+import Portal from "./components/portal/Portal";
 
 const App = () => {
   const form = useRef();
@@ -80,13 +93,13 @@ const App = () => {
         {/* navbar */}
     <div className="navbar-container">
         <div className="navbar-logo">
-<p>SBA</p>
+      <img src={logo} alt="SBA Reasearch Logo" />
         </div>
         <div className="navbar-menu">
           <p>Products</p>
           <p>Why SBA</p>
           <p>Client Area</p>
-          <p>Contacts</p>
+          <p>Contact</p>
         </div>
 
 
@@ -101,6 +114,9 @@ const App = () => {
 <p>We remove the integration burden from global data clients by delivering African and frontier market data in clean, documented, auditable and machine-readable formats.</p>
 <div className="header-button-container">
   <Button title="Request Data Trial" />
+  <div className="header-button">
+    <p>Explore Prodducts</p>
+  </div>
 
 </div>
         </div>
@@ -217,7 +233,7 @@ const App = () => {
       </div>
       </section>
 
-              {/* Cta */}
+        {/* Cta */}
 
       <section className="about-container cta-container"> 
         <div className="cta-card-container">
@@ -236,25 +252,60 @@ const App = () => {
     </div>
       </section>
 
-                 {/* Contact */}
+      {/* Portal */}
+
+      <section className="portal" >
+      <Portal />
+      </section>
+
+        {/* Contact */}
 
     <section className="contact-container"> 
+    <div className="contact-card-container"> 
         <div className="contact-left-container">
+          <h1>Get in Touch</h1>
     <h2>
-    Ready to Transform Your Market Data Integration?
+    Our team is here to help you find the right data solution
     </h2>
 
     <p>
-    Join leading data vendors, research platforms, and financial institutions using SBA Research for authoritative African and frontier market data.
+    You can connect with us at your nearest location from below, and our local representative of SBA from your area will be happy to serve you.
     </p>
 
-<div className="contact-right-container">
+    <div className="contact-cards"> 
+      <ContactCard icon={contactIcon3} title="Chat with us" content='Connect with us' contact='Info@sbaresearch.co.uk' />
+      <ContactCard icon={contactIcon1} title="Call us" content='Mon-Fri 9am to 5pm' contact='+234890989899' />
+      <ContactCard icon={contactIcon2} title="Find Us" content='Visit us' contact='1223 London Bridge, London, Uk' />
+    </div>
+
+ 
+    </div>
+    <div className="contact-right-container">
   <p>
   Leave your detail, and get a call back from our experts.
   </p>
+
+ <ContactForm />
 </div>
- 
     </div>
+      </section>
+
+      <section className="footer">
+        <div className="footer-top">
+        <div className="footer-menus">
+          <p>Products</p>
+          <p>Why SBA </p>
+          <p>Client Area</p>
+          <p>Contact</p>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          {/* <img src={logo} alt="SBA research logo" /> */}
+          <h1> <strong>SBA</strong> Research</h1>
+          <p>© {new Date().getFullYear()} SBA Research Limited. All rights reserved. Providing institutional market data since 1955.</p>
+          </div>
+
       </section>
 
 
