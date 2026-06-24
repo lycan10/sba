@@ -5,7 +5,7 @@ const Principles = ({ number, title, content }) => {
   return (
     <div className="principle-item">
       <div className="principles-left">
-        <img src= {number}  />
+        <img src= {number}  alt='title' />
       </div>
 
       <div className="principles-right">

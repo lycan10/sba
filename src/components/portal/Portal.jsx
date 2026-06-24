@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import "./portal.css";
 import productLogo from "../../assets/lockKey.png";
 import PortalCard from "./PortalCard";
@@ -7,7 +7,6 @@ import arrow from "../../assets/download-arrow.png";
 import arrowDown from "../../assets/download-arrow-down.png"
 
 const Portal = () => {
-    const contentRef = useRef(null);
   const [activeTab, setActiveTab] = useState("sla");
 
   const slaCards = [

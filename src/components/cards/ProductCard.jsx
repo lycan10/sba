@@ -1,5 +1,4 @@
 import React from 'react'
-import Button from '../button/Button';
 import "./product.css"
 import Button2 from '../button/Button2';
 

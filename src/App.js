@@ -1,10 +1,7 @@
-import React, { useEffect, useState, useRef } from "react";
-import emailjs from '@emailjs/browser';
+import React, { useEffect, useState,  } from "react";
 import "./App.css";
 import { GoArrowUpRight } from "react-icons/go";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-
-import logo2 from "./assets/sba-logo2.jpeg"
 
 import Button from "./components/button/Button";
 import AboutCard from "./components/cards/AboutCard";
@@ -50,49 +47,6 @@ const App = () => {
     setMenuOpen(false);
   };
 
-  const form = useRef();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  var YOUR_SERVICE_ID = 'service_vzxoycb';
-  const YOUR_TEMPLATE_ID = 'template_z3wtoji';
-  const YOUR_PUBLIC_KEY = '4uGiSgWmIGW8aYObx';
-
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs
-      .sendForm(YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, form.current, {
-        publicKey: YOUR_PUBLIC_KEY,
-      })
-      .then(
-        () => {
-          // alert('Your booking request has been sent successfully!');
-          // trackClickEvent('Button', 'Click', 'Appointment booked');
-         
-          setFormData({
-            name: '',
-            email: '',
-          });
-          alert('Request successful: Stay tuned.');
-        },
-        (error) => {
-          alert('Failed to send booking request. Please try again.');
-        },
-      );
-
-
-  };
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
