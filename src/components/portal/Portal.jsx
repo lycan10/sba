@@ -31,7 +31,7 @@ const Portal = () => {
         content: "Production-grade database infrastructure with SLA guarantees, version control, and auditable correction trails.",
       },
   ];
-
+ 
   return (
     <div className="portal-container">
       <div className="portal-text">
