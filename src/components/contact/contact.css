@@ -31,3 +31,16 @@ margin-right: 0.75rem;
     margin-top: 0.1rem;
 
 }
+@media screen and (max-width: 500px) {
+    .Contact-card-image{
+        width: 32px;
+        height: 32px;
+        margin-right: 0.55rem;
+        }
+    .Contact-card-container-text h1 {
+        font-size: 19px !important;
+      } 
+      .Contact-card-container-text p {
+        font-size: 14px !important;
+      } 
+}

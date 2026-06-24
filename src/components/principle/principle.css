@@ -37,3 +37,85 @@
     max-width: 675px;
     color: var(--text-color);
 }
+
+/* =====================================
+   1200px and below
+===================================== */
+@media screen and (max-width: 1200px) {
+
+    .principle-item {
+      padding: 1.75rem;
+    }
+  
+    .principles-right h1 {
+      font-size: 22px;
+    }
+  
+    .principles-right p {
+      font-size: 17px;
+      max-width: 100%;
+    }
+  }
+  
+  
+  /* =====================================
+     800px and below (Tablet)
+  ===================================== */
+  @media screen and (max-width: 800px) {
+  
+    .principle-item {
+      padding: 1.5rem;
+    }
+  
+    .principles-left {
+      margin-right: 1rem;
+    }
+  
+    .principles-left img {
+      width: 34px;
+      height: 34px;
+    }
+  
+    .principles-right h1 {
+      font-size: 20px;
+      line-height: 1.4;
+    }
+  
+    .principles-right p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+  
+  
+  /* =====================================
+     500px and below (Mobile)
+  ===================================== */
+
+  @media screen and (max-width: 500px) {
+
+    .principle-item {
+      padding: 1rem 0;
+      align-items: flex-start;
+    }
+  
+    .principles-left {
+      margin-right: 0.75rem;
+    }
+  
+    .principles-left img {
+      width: 28px;
+      height: 28px;
+    }
+  
+    .principles-right h1 {
+      font-size: 17px;
+      margin-bottom: 0rem;
+    }
+  
+    .principles-right p {
+      font-size: 14px;
+      line-height: 1.5;
+
+    }
+  }

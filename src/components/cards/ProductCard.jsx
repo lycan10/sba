@@ -9,6 +9,7 @@ const ProductCard = ({
     features = [],
     image,
     icon,
+    onClick
   }) => {
     return (
       <div className="product-card-container">
@@ -24,7 +25,7 @@ const ProductCard = ({
               </div>
             ))}
           </div>
-          <div className='product-button '>    <Button2 size="14px" title="Download Sample" /> </div>
+          <div onClick={onClick} className='product-button '>    <Button2 size="14px" title="Download Sample" /> </div>
       
         </div>
 

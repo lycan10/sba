@@ -1,12 +1,32 @@
-import React from 'react'
+import React from 'react';
+import { GoArrowUpRight } from "react-icons/go";
 
-const Button2 = ({title, size}) => {
+
+const Button = ({title, size, onClick}) => {
   return (
-    <div className='button-container'  style={{ background: 'var(--primary-color)', padding: "0.7rem 2rem", borderRadius: '12px', cursor: "pointer"}}>
-        <p style={{color: '#f5f5f5', fontSize: size, margin: 0, padding: 0}}>{title}</p> 
-        
-    </div>
+    <div
+    onClick={onClick}
+    className="button-container button2"
+    style={{
+      background: "var(--primary-color)",
+      borderRadius: "12px",
+      cursor: "pointer",
+    }}
+  >
+    <p
+      style={{
+        color: "#f5f5f5",
+        fontSize: size,
+        margin: 0,
+        padding: 0,
+      }}
+    >
+      {title}
+    </p>
+  
+    <GoArrowUpRight className="icon-animation icon-button2" />
+  </div>
   )
 }
 
-export default Button2;
+export default Button

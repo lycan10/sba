@@ -1,6 +1,8 @@
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import emailjs from '@emailjs/browser';
 import "./App.css";
+import { GoArrowUpRight } from "react-icons/go";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 import logo2 from "./assets/sba-logo2.jpeg"
 
@@ -41,6 +43,13 @@ import ContactForm from "./ContactForm";
 import Portal from "./components/portal/Portal";
 
 const App = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleNavClick = (section) => {
+    scrollToSection(section);
+    setMenuOpen(false);
+  };
+
   const form = useRef();
   const [formData, setFormData] = useState({
     name: "",
@@ -85,37 +94,136 @@ const App = () => {
 
   };
 
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+  
+    if (hash) {
+      const section = document.getElementById(hash);
+  
+      if (section) {
+        setTimeout(() => {
+          section.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 100);
+      }
+    }
+  }, []);
+  
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+  
+    if (section) {
+      window.history.pushState(null, "", `#${id}`);
+  
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
+
+
 
 
 
   return (
       <div className="Home-container">
         {/* navbar */}
-    <div className="navbar-container">
+        {/* <div className="navbar-container">
+          <div className="navbar-logo">
+        <img
+  src={logo}
+  alt="SBA Research Logo"
+  onClick={() =>
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    })
+  }
+/>
+</div>
+
+      <div className="navbar-menu">
+      <p onClick={() => scrollToSection("our-products")}>Products</p>
+<p onClick={() => scrollToSection("why-sba")}>Why SBA</p>
+<p onClick={() => scrollToSection("portal")}>Client Area</p>
+<p onClick={() => scrollToSection("contact-us")}>Contact</p>
+</div>
+    </div> */}
+     
+     <>
+      <div className="navbar-container">
+        {/* Logo */}
         <div className="navbar-logo">
-      <img src={logo} alt="SBA Reasearch Logo" />
+          <img
+            src={logo}
+            alt="SBA Research Logo"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+          />
         </div>
+
+        {/* Desktop Menu */}
         <div className="navbar-menu">
-          <p>Products</p>
-          <p>Why SBA</p>
-          <p>Client Area</p>
-          <p>Contact</p>
+          <p onClick={() => scrollToSection("our-products")}>Products</p>
+          <p onClick={() => scrollToSection("why-sba")}>Why SBA</p>
+          <p onClick={() => scrollToSection("portal")}>Client Area</p>
+          <p onClick={() => scrollToSection("contact-us")}>Contact</p>
         </div>
 
-
-
+        {/* Mobile Hamburger */}
+        <div
+          className="mobile-menu-button"
+          onClick={() => setMenuOpen(true)}
+        >
+          <HiMenuAlt3 size={28} />
+        </div>
       </div>
+
+      {/* Overlay */}
+      <div
+        className={`mobile-overlay ${menuOpen ? "active" : ""}`}
+        onClick={() => setMenuOpen(false)}
+      />
+
+      {/* Mobile Drawer */}
+      <div className={`mobile-drawer ${menuOpen ? "active" : ""}`}>
+        <div className="mobile-drawer-header">
+          <HiX
+            size={28}
+            className="close-icon"
+            onClick={() => setMenuOpen(false)}
+          />
+        </div>
+
+        <div className="mobile-drawer-menu">
+          <p onClick={() => handleNavClick("our-products")}>Products</p>
+          <p onClick={() => handleNavClick("why-sba")}>Why SBA</p>
+          <p onClick={() => handleNavClick("portal")}>Client Area</p>
+          <p onClick={() => handleNavClick("contact-us")}>Contact</p>
+        </div>
+      </div>
+    </>
+
       {/* header */}
-      <section className="header-container">
+      <section id="header"  className="header-container">
         <div className="header-left">
 
 <h1>African & Frontier Market Data</h1>
 <h3>Institutional-Grade Financial Intelligence</h3> 
 <p>We remove the integration burden from global data clients by delivering African and frontier market data in clean, documented, auditable and machine-readable formats.</p>
 <div className="header-button-container">
-  <Button title="Request Data Trial" />
-  <div className="header-button">
-    <p>Explore Prodducts</p>
+  <Button onClick={() => scrollToSection("contact-us")} title="Request Data Trial" size='16px' />
+  <div className=" button-container header-button">
+  <p onClick={() => scrollToSection("our-products")}>Explore Prodducts</p>
+   <GoArrowUpRight className="icon-animation " color="black" />
   </div>
 
 </div>
@@ -128,7 +236,7 @@ const App = () => {
 
       </section>
       {/* about us */}
-      <section className="about-container">
+      <section id="why-sba"  className="about-container">
       <h2>Why SBA Research</h2>
       <p>Over 70 years of specialist coverage combined with modern institutional delivery infrastructure</p> 
       <div className="about-card-container">
@@ -139,7 +247,7 @@ const App = () => {
       </div>
       </section>
       {/* services */}
-      <section className="about-container services">
+      <section id="our-products"  className="about-container services">
       <h2>Our Products </h2>
       <p>Comprehensive coverage of African and frontier markets delivered in institutional formats</p> 
       <div className="services-card-container">
@@ -148,6 +256,7 @@ const App = () => {
   content="Over 25 years of frontier market end-of-day delivery with authoritative close definitions, universe completeness, and price integrity."
   image={product1}
   icon={check}
+  onClick={() => scrollToSection("contact-us")}
   features={[
     "Wide range of hard-to-get frontier market EOD data",
     "Authoritative Close Definitions",
@@ -161,6 +270,7 @@ const App = () => {
   content="27 years of sourcing, cleaning and delivering actionable corporate actions with full event lifecycle and source evidence."
   image={product2}
   icon={check}
+  onClick={() => scrollToSection("contact-us")}
   features={[
     "Time and latency controls",
     "Accurate Event Integrity & Lifecycle Coverage",
@@ -174,6 +284,7 @@ const App = () => {
   content="Decision-level data that goes beyond advocacy narratives with robust measurement infrastructure and monetized social value."
   image={product3}
   icon={check}
+  onClick={() => scrollToSection("contact-us")}
   features={[
     "Time and latency controls",
     "Accurate Event Integrity & Lifecycle Coverage",
@@ -187,7 +298,7 @@ const App = () => {
       </section>
 
         {/* Principles */}
-        <section className=" about-container principles-container">
+        <section  className=" about-container principles-container">
       <h2>The Seven SBA Princuples </h2>
       <p>Our principles are how we see the world, how we interact with information.</p> 
       <div className="principle-card-container">
@@ -235,7 +346,7 @@ const App = () => {
 
         {/* Cta */}
 
-      <section className="about-container cta-container"> 
+      <section  className="about-container cta-container"> 
         <div className="cta-card-container">
     <h2>
     Ready to Transform Your Market Data Integration?
@@ -245,7 +356,7 @@ const App = () => {
     Join leading data vendors, research platforms, and financial institutions using SBA Research for authoritative African and frontier market data.
     </p>
 
-<div className="cta-button">
+<div onClick={() => scrollToSection("contact-us")} className="cta-button">
 <Button2 size='16px'  title='Request a Trial' />
 </div>
  
@@ -254,13 +365,13 @@ const App = () => {
 
       {/* Portal */}
 
-      <section className="portal" >
+      <section id="portal"  className="portal" >
       <Portal />
       </section>
 
         {/* Contact */}
 
-    <section className="contact-container"> 
+    <section id="contact-us"  className="contact-container"> 
     <div className="contact-card-container"> 
         <div className="contact-left-container">
           <h1>Get in Touch</h1>
@@ -293,10 +404,10 @@ const App = () => {
       <section className="footer">
         <div className="footer-top">
         <div className="footer-menus">
-          <p>Products</p>
-          <p>Why SBA </p>
-          <p>Client Area</p>
-          <p>Contact</p>
+        <p onClick={() => scrollToSection("our-products")}>Products</p>
+<p onClick={() => scrollToSection("why-sba")}>Why SBA</p>
+<p onClick={() => scrollToSection("portal")}>Client Area</p>
+<p onClick={() => scrollToSection("contact-us")}>Contact</p>
           </div>
         </div>
 
